@@ -439,12 +439,24 @@ impl eframe::App for MeterApp {
                         worker.reset.store(true, Ordering::Relaxed);
                         self.peak_marker = FLOOR_DB;
                     }
+                    egui::containers::menu::MenuButton::new("About").ui(ui, about);
                 });
             });
             ui.add_space(2.0);
             self.draw_table(ui);
         });
     }
+}
+
+/// The version, and where the project lives.
+fn about(ui: &mut egui::Ui) {
+    ui.label(concat!("output-decibel-meter ", env!("CARGO_PKG_VERSION")));
+    ui.hyperlink_to("The project on GitHub", env!("CARGO_PKG_REPOSITORY"));
+    // Opens the #output-decibel-meter channel.
+    ui.hyperlink_to(
+        "Questions and ideas, on Discord",
+        "https://discord.gg/etNRBmxKt9",
+    );
 }
 
 /// One labelled number and the window it covers, or a dash when there is

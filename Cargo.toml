@@ -41,8 +41,10 @@ ebur128 = { version = "0.1.10", features = ["precision-true-peak"] }
 clap = { version = "4.6.6", features = ["derive"] }
 ctrlc = "3.5.2"
 eframe = { version = "0.38", optional = true, default-features = false, features = [
+    "clipboard",
     "default_fonts",
     "glow",
+    "links",
     "wayland",
     "x11",
 ] }

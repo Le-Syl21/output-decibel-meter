@@ -138,7 +138,7 @@ jobs:
             label: linux-x86_64
           - os: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
-            label: linux-aarch64
+            label: linux-arm64
           - os: macos-latest
             target: aarch64-apple-darwin
             label: macos-arm64
